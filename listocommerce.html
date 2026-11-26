@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ListoCommerce — Alquila una tienda online lista para vender</title>
+
+    <!-- Favicon / icono de la página -->
+    <link rel="icon" type="image/png" href="logolistocommercenew_012.png">
+    <link rel="shortcut icon" type="image/png" href="logolistocommercenew_012.png">
+    <link rel="apple-touch-icon" href="logolistocommercenew_012.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --bg: #ffffff;
+            --bg-raised: #f7f7f5;
+            --bg-card: #fafaf9;
+            --border: #e6e4de;
+            --border-soft: #eeece6;
+            --text: #16171a;
+            --text-dim: #5b5d63;
+            --text-faint: #8b8d92;
+            --amber: #c8720f;
+            --amber-soft: #c8720f14;
+            --teal: #0d8f68;
+            --teal-soft: #0d8f6814;
+            --radius: 14px;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        
+        .mono {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: .01em;
+        }
+        
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+        
+        section {
+            position: relative;
+        }
+        
+        .grid-glow {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse 700px 420px at 18% -8%, rgba(200, 114, 15, 0.07), transparent 60%), radial-gradient(ellipse 600px 400px at 88% 10%, rgba(13, 143, 104, 0.06), transparent 60%);
+        }
+        /* NAV */
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-soft);
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 19px;
+            letter-spacing: -0.01em;
+        }
+        
+        .logo-mark {
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
+            color: var(--amber);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 34px;
+            font-size: 14.5px;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+        
+        .nav-links a {
+            transition: color .18s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--text);
+        }
+        
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14.5px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            padding: 11px 20px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform .18s ease, opacity .18s ease, border-color .18s ease;
+            white-space: nowrap;
+        }
+        
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+        
+        .btn-primary {
+            background: var(--text);
+            color: #fff;
+        }
+        
+        .btn-primary:hover {
+            opacity: .86;
+        }
+        
+        .btn-ghost {
+            border-color: var(--border);
+            color: var(--text);
+        }
+        
+        .btn-ghost:hover {
+            border-color: var(--text-faint);
+            background: var(--bg-raised);
+        }
+        
+        .btn-sm {
+            padding: 9px 16px;
+            font-size: 13.5px;
+        }
+        
+        .icon {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+        /* HERO */
+        
+        .hero {
+            padding: 80px 0 56px;
+        }
+        
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .01em;
+            color: #2d5e42;
+            background: var(--amber-soft);
+            border: 1px solid rgba(200, 114, 15, 0.22);
+            padding: 7px 14px;
+            border-radius: 999px;
+            margin-bottom: 26px;
+        }
+        
+        .eyebrow-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #2d5e42;
+        }
+        
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 58px);
+            line-height: 1.06;
+            max-width: 780px;
+        }
+        
+        .hero h1 em {
+            font-style: normal;
+            color: #2d5e42;
+        }
+        
+        .hero p.lead {
+            font-size: 18px;
+            color: var(--text-dim);
+            max-width: 580px;
+            margin-top: 22px;
+        }
+        
+        .hero-ctas {
+            display: flex;
+            gap: 14px;
+            margin-top: 34px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-row {
+            display: flex;
+            gap: 44px;
+            margin-top: 56px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-row .stat b {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+        }
+        
+        .stat-row .stat span {
+            font-size: 13px;
+            color: var(--text-faint);
+        }
+        /* mock browser / product signature */
+        
+        .mock-wrap {
+            margin-top: 64px;
+        }
+        
+        .mock {
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--bg-raised);
+            box-shadow: 0 30px 70px -35px rgba(20, 20, 20, 0.22);
+            overflow: hidden;
+        }
+        
+        .mock-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        
+        .mock-bar span {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--border);
+        }
+        
+        .mock-bar .url {
+            margin-left: 14px;
+            font-size: 12px;
+            color: var(--text-faint);
+            font-weight: 500;
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            padding: 4px 12px;
+        }
+        
+        .mock-ticker {
+            background: var(--text);
+            color: #fff;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 6px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .mock-ticker div {
+            display: inline-block;
+            padding-left: 100%;
+            animation: ticker 16s linear infinite;
+        }
+        
+        @keyframes ticker {
+            to {
+                transform: translateX(-100%);
+            }
+        }
+        
+        .mock-body {
+            padding: 22px;
+            background: #fff;
+        }
+        
+        .mock-hero {
+            border-radius: 12px;
+            padding: 26px;
+            margin-bottom: 18px;
+            background: linear-gradient(120deg, rgba(200, 114, 15, 0.10), rgba(13, 143, 104, 0.08));
+            border: 1px solid var(--border-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .mock-hero .t1 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .mock-hero .t2 {
+            font-size: 12.5px;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+        
+        .mock-hero .cta {
+            background: var(--text);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+        
+        .mock-cats {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+        
+        .mock-cats span {
+            font-size: 12px;
+            color: var(--text-dim);
+            border: 1px solid var(--border-soft);
+            padding: 7px 14px;
+            border-radius: 999px;
+            flex-shrink: 0;
+            font-weight: 500;
+        }
+        
+        .mock-cats span.on {
+            color: #fff;
+            background: var(--text);
+            border-color: var(--text);
+        }
+        
+        .mock-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        
+        .mock-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 10px;
+        }
+        
+        .mock-card .ph {
+            aspect-ratio: 1;
+            border-radius: 7px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            position: relative;
+        }
+        
+        .mock-card .tag {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: var(--teal);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 5px;
+        }
+        
+        .mock-card .name {
+            font-size: 11.5px;
+            color: var(--text);
+            font-weight: 500;
+        }
+        
+        .mock-card .price {
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+        
+        .mock-card .price b {
+            color: var(--amber);
+        }
+        
+        @media (max-width:720px) {
+            .mock-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        /* marquee strip */
+        
+        .strip {
+            border-top: 1px solid var(--border-soft);
+            border-bottom: 1px solid var(--border-soft);
+            padding: 26px 0;
+            overflow: hidden;
+            background: var(--bg-raised);
+        }
+        
+        .strip .track {
+            display: flex;
+            gap: 56px;
+            width: max-content;
+            animation: scroll 24s linear infinite;
+        }
+        
+        @keyframes scroll {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+        
+        .strip .item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dim);
+            font-size: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        .strip .item .icon {
+            width: 18px;
+            height: 18px;
+            color: var(--text-faint);
+        }
+        
+        .strip .item.faint {
+            color: var(--text-faint);
+            font-weight: 500;
+        }
+        /* section heading pattern */
+        
+        .eyebrow-label {
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: .05em;
+            color: #2d5e42;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        
+        .sec-head {
+            max-width: 620px;
+            margin-bottom: 52px;
+        }
+        
+        .sec-head h2 {
+            font-size: clamp(26px, 3.4vw, 38px);
+        }
+        
+        .sec-head p {
+            color: var(--text-dim);
+            font-size: 16px;
+            margin-top: 14px;
+        }
+        
+        .section-pad {
+            padding: 92px 0;
+        }
+        
+        .note {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-faint);
+            border-left: 2px solid var(--border);
+            padding-left: 10px;
+        }
+        /* problem / solution */
+        
+        .ps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .ps-visual {
+            background: var(--bg-raised);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 26px;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .chat-bubble {
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px 12px 12px 2px;
+            padding: 10px 14px;
+            font-size: 13.5px;
+            color: var(--text-dim);
+            max-width: 70%;
+        }
+        
+        .chat-bubble.you {
+            align-self: flex-end;
+            border-radius: 12px 12px 2px 12px;
+            background: var(--text);
+            color: #fff;
+            border-color: var(--text);
+        }
+        
+        .chat-bubble.muted {
+            opacity: .55;
+        }
+        
+        .ps-list li {
+            display: flex;
+            gap: 10px;
+            font-size: 14.5px;
+            color: var(--text-dim);
+            padding: 9px 0;
+        }
+        
+        .ps-list .icon {
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        
+        .ps-list.bad .icon {
+            color: #b7522f;
+        }
+        
+        .ps-list.good .icon {
+            color: var(--teal);
+        }
+        
+        @media (max-width:820px) {
+            .ps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* compare */
+        
+        .cmp-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .cmp-col {
+            padding: 32px;
+        }
+        
+        .cmp-col:first-child {
+            border-right: 1px solid var(--border-soft);
+            background: var(--bg-raised);
+        }
+        
+        .cmp-col:last-child {
+            background: linear-gradient(180deg, rgba(13, 143, 104, 0.05), transparent 40%);
+        }
+        
+        .cmp-col h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .cmp-col ul li {
+            display: flex;
+            gap: 10px;
+            font-size: 14.5px;
+            color: var(--text-dim);
+            padding: 10px 0;
+            border-top: 1px solid var(--border-soft);
+        }
+        
+        .cmp-col ul li:first-child {
+            border-top: none;
+        }
+        
+        .cmp-col:first-child .icon {
+            color: var(--text-faint);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        
+        .cmp-col:last-child .icon {
+            color: var(--teal);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        
+        @media (max-width:760px) {
+            .cmp-grid {
+                grid-template-columns: 1fr;
+            }
+            .cmp-col:first-child {
+                border-right: none;
+                border-bottom: 1px solid var(--border-soft);
+            }
+        }
+        /* process */
+        
+        .process-list {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .p-step {
+            display: grid;
+            grid-template-columns: 70px 1fr;
+            gap: 26px;
+            padding: 30px 0;
+            border-top: 1px solid var(--border-soft);
+        }
+        
+        .p-step:last-child {
+            border-bottom: 1px solid var(--border-soft);
+        }
+        
+        .p-num {
+            font-weight: 800;
+            color: #2d5e42;
+            font-size: 15px;
+            padding-top: 2px;
+        }
+        
+        .p-step h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        
+        .p-step p {
+            color: var(--text-dim);
+            font-size: 15px;
+            max-width: 560px;
+        }
+        /* features grid */
+        
+        .feat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border-soft);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .feat {
+            background: var(--bg);
+            padding: 30px 26px;
+        }
+        
+        .feat .fi {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            color: var(--amber);
+        }
+        
+        .feat .flabel {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-faint);
+            letter-spacing: .03em;
+            margin-bottom: 6px;
+        }
+        
+        .feat h3 {
+            font-size: 16.5px;
+            margin-bottom: 8px;
+        }
+        
+        .feat p {
+            font-size: 13.8px;
+            color: var(--text-dim);
+        }
+        
+        @media (max-width:920px) {
+            .feat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width:560px) {
+            .feat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* client case study */
+        
+        .case-card {
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .case-media {
+            background: linear-gradient(135deg, #c8720f22, #0d8f6822);
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 18px;
+        }
+        
+        .case-client {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .case-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--amber), var(--teal));
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 15px;
+        }
+        
+        .case-client b {
+            display: block;
+            font-size: 15.5px;
+        }
+        
+        .case-client span {
+            font-size: 12.5px;
+            color: var(--text-faint);
+        }
+        
+        .case-stats {
+            display: flex;
+            gap: 28px;
+        }
+        
+        .case-stats .s b {
+            display: block;
+            font-size: 22px;
+            font-weight: 800;
+        }
+        
+        .case-stats .s span {
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+        
+        .case-body {
+            padding: 36px;
+        }
+        
+        .case-body .eyebrow-label {
+            margin-bottom: 10px;
+        }
+        
+        .case-body h3 {
+            font-size: 22px;
+            margin-bottom: 14px;
+            line-height: 1.25;
+        }
+        
+        .case-body p {
+            font-size: 14.5px;
+            color: var(--text-dim);
+        }
+        
+        @media (max-width:820px) {
+            .case-card {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* FAQ */
+        
+        .faq details {
+            border-top: 1px solid var(--border-soft);
+            padding: 20px 0;
+        }
+        
+        .faq details:last-child {
+            border-bottom: 1px solid var(--border-soft);
+        }
+        
+        .faq summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .faq summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        .faq summary .plus {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .faq summary .plus::before,
+        .faq summary .plus::after {
+            content: "";
+            position: absolute;
+            background: var(--text);
+        }
+        
+        .faq summary .plus::before {
+            width: 9px;
+            height: 1.4px;
+        }
+        
+        .faq summary .plus::after {
+            width: 1.4px;
+            height: 9px;
+            transition: transform .2s;
+        }
+        
+        .faq details[open] summary .plus::after {
+            transform: scaleY(0);
+        }
+        
+        .faq p {
+            font-size: 14.5px;
+            color: var(--text-dim);
+            margin-top: 14px;
+            max-width: 640px;
+        }
+        /* pricing */
+        
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            align-items: stretch;
+        }
+        
+        .price-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .price-card.on {
+            border-color: var(--amber);
+            background: linear-gradient(180deg, rgba(200, 114, 15, 0.06), var(--bg-card) 40%);
+        }
+        
+        .price-card .pill {
+            position: absolute;
+            top: -12px;
+            left: 28px;
+            background: var(--amber);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        
+        .price-card h3 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+        
+        .price-card .desc {
+            font-size: 13px;
+            color: var(--text-faint);
+            margin-bottom: 20px;
+            min-height: 32px;
+        }
+        
+        .price-card .amount {
+            font-family: 'Inter', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+        }
+        
+        .price-card .amount span {
+            font-size: 13px;
+            color: var(--text-faint);
+            font-weight: 500;
+        }
+        
+        .price-card .setup {
+            font-size: 12.5px;
+            color: var(--text-faint);
+            margin-top: 6px;
+        }
+        
+        .price-card .setup b {
+            color: var(--teal);
+        }
+        
+        .price-card ul {
+            margin: 22px 0 24px;
+            flex-grow: 1;
+        }
+        
+        .price-card ul li {
+            display: flex;
+            gap: 10px;
+            font-size: 13.5px;
+            color: var(--text-dim);
+            padding: 7px 0;
+        }
+        
+        .price-card ul li .icon {
+            color: var(--teal);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        @media (max-width:920px) {
+            .price-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .price-note {
+            margin-top: 26px;
+            background: var(--bg-raised);
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 20px 24px;
+            font-size: 13.5px;
+            color: var(--text-dim);
+        }
+        
+        .price-note b {
+            color: var(--text);
+        }
+        
+        .cmp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 13.8px;
+        }
+        
+        .cmp-table th,
+        .cmp-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-soft);
+            text-align: left;
+        }
+        
+        .cmp-table th {
+            font-weight: 700;
+            color: var(--text-faint);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+        }
+        
+        .cmp-table td:not(:first-child),
+        .cmp-table th:not(:first-child) {
+            text-align: center;
+        }
+        
+        .cmp-table tr td:first-child {
+            color: var(--text-dim);
+        }
+        
+        .cmp-table b {
+            color: var(--text);
+        }
+        /* final cta / contact */
+        
+        .cta-band {
+            border-radius: 20px;
+            background: linear-gradient(120deg, rgba(200, 114, 15, 0.09), rgba(13, 143, 104, 0.07));
+            border: 1px solid var(--border-soft);
+            padding: 56px 48px;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .cta-band h2 {
+            font-size: clamp(24px, 3.2vw, 34px);
+        }
+        
+        .cta-band p {
+            color: var(--text-dim);
+            margin-top: 14px;
+            max-width: 440px;
+        }
+        
+        .cta-band .hero-ctas {
+            margin-top: 26px;
+        }
+        
+        .founder-card {
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 26px;
+        }
+        
+        .founder-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .founder-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--amber), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        
+        .founder-top b {
+            display: block;
+            font-size: 15px;
+        }
+        
+        .founder-top span {
+            font-size: 12.5px;
+            color: var(--text-faint);
+        }
+        
+        .founder-card p {
+            font-size: 13.8px;
+            color: var(--text-dim);
+            margin-bottom: 18px;
+        }
+        
+        .founder-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .founder-links a {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13.8px;
+            color: var(--text);
+            font-weight: 500;
+            padding: 8px 0;
+        }
+        
+        .founder-links .icon {
+            color: var(--text-faint);
+        }
+        
+        @media (max-width:820px) {
+            .cta-band {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* footer */
+        
+        footer {
+            border-top: 1px solid var(--border-soft);
+            padding: 60px 0 30px;
+        }
+        
+        .foot-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+        
+        .foot-brand p {
+            color: var(--text-faint);
+            font-size: 13.5px;
+            margin-top: 14px;
+            max-width: 280px;
+        }
+        
+        .foot-col h4 {
+            font-size: 12px;
+            color: var(--text-faint);
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        
+        .foot-col a {
+            display: block;
+            font-size: 14px;
+            color: var(--text-dim);
+            padding: 6px 0;
+            transition: color .15s;
+        }
+        
+        .foot-col a:hover {
+            color: var(--text);
+        }
+        
+        .foot-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 26px;
+            border-top: 1px solid var(--border-soft);
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        
+        .foot-bottom span {
+            font-size: 12.5px;
+            color: var(--text-faint);
+        }
+        
+        @media (max-width:820px) {
+            .foot-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .wa-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 60;
+            background: var(--teal);
+            color: #fff;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 14px 30px -10px rgba(13, 143, 104, 0.5);
+        }
+        
+        .icon {
+            color: #2d5e42;
+        }
+        
+        .wa-float .icon {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+        
+        .reveal.in {
+            opacity: 1;
+            transform: none;
+        }
+        
+        @media (max-width:820px) {
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        .cliente {
+            width: 120px;
+            height: auto;
+        }
+        
+        .ahorro {
+            color: red;
+        }
+        
+        .logo-mainpage {
+            height: auto;
+            width: 250px;
+        }
+        /* ===== BLACK FRIDAY ===== */
+        
+        .bf-bar {
+            position: relative;
+            z-index: 51;
+            background: #111;
+            color: #fff;
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 9px 16px;
+        }
+        
+        .bf-bar b {
+            color: #ff4d4d;
+        }
+        
+        .bf-bar a {
+            text-decoration: underline;
+            margin-left: 6px;
+        }
+        
+        .hero .wrap {
+            position: relative;
+        }
+        
+        .bf-hero-tag {
+            position: absolute;
+            top: -40px;
+            right: 28px;
+            width: 230px;
+            transform: rotate(6deg);
+            filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.18));
+            animation: bfSwing 4s ease-in-out infinite;
+            transform-origin: 85% 15%;
+            z-index: 2;
+        }
+        
+        @keyframes bfSwing {
+            0%,
+            100% {
+                transform: rotate(6deg);
+            }
+            50% {
+                transform: rotate(-2deg);
+            }
+        }
+        
+        @media (max-width:980px) {
+            .bf-hero-tag {
+                position: static;
+                width: 150px;
+                margin: 0 0 18px;
+                animation: none;
+                transform: rotate(4deg);
+            }
+        }
+        
+        .bf-band {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 32px;
+            align-items: center;
+            background: #111;
+            color: #fff;
+            border-radius: 20px;
+            padding: 28px 36px;
+            margin-bottom: 44px;
+            overflow: hidden;
+        }
+        
+        .bf-band img {
+            width: 100%;
+            max-width: 200px;
+        }
+        
+        .bf-band .bf-kicker {
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: #ff4d4d;
+            margin-bottom: 8px;
+        }
+        
+        .bf-band h3 {
+            font-size: clamp(22px, 2.8vw, 30px);
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+        
+        .bf-deals {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .bf-deal {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: #cfcfcf;
+        }
+        
+        .bf-deal b {
+            display: block;
+            color: #fff;
+            font-size: 15px;
+        }
+        
+        .bf-deal s {
+            color: #8a8a8a;
+        }
+        
+        .bf-deal .new {
+            color: #ff4d4d;
+            font-weight: 800;
+        }
+        
+        .bf-band .bf-host {
+            margin-top: 14px;
+            font-size: 12.5px;
+            color: #a8a8a8;
+        }
+        
+        @media (max-width:720px) {
+            .bf-band {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 26px 20px;
+            }
+            .bf-band img {
+                margin: 0 auto;
+                max-width: 150px;
+            }
+            .bf-deals {
+                justify-content: center;
+            }
+        }
+        
+        .price-card .pill.bf {
+            background: #111;
+        }
+        
+        .price-card.on .pill.bf {
+            background: #d62828;
+        }
+        
+        .price-card .setup s {
+            color: var(--text-faint);
+            margin-right: 4px;
+        }
+        
+        .price-card .setup b.bf-price {
+            color: #d62828;
+            font-size: 14px;
+        }
+        
+        .price-card .host-line {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--text-dim);
+            background: var(--bg-raised);
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: 6px 10px;
+        }
+        
+        .cmp-table s {
+            color: var(--text-faint);
+            margin-right: 4px;
+        }
+        
+        .cmp-table .bf-cell {
+            color: #d62828;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="grid-glow"></div>
+
+    <!-- ============ BARRA BLACK FRIDAY ============ -->
+    <div class="bf-bar">
+        🖤 BLACK FRIDAY: instalación desde <b>RD$1,000</b> (antes RD$5,000) en todos los planes. Cupos limitados. <a href="#planes">Ver ofertas</a>
+    </div>
+
+    <!-- ============ NAV ============ -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img class="logo-mainpage" src="logolistocommercenew_logomainpage-removebg-preview.png" alt="">
+            </div>
+            <div class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#producto">Producto</a>
+                <a href="#como-funciona">Cómo funciona</a>
+                <a href="#planes">Planes</a>
+                <a href="#preguntas">Preguntas</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <div class="nav-cta">
+                <a href="#planes" class="btn btn-ghost btn-sm">Ver planes</a>
+                <a href="https://wa.me/18493873901" class="btn btn-primary btn-sm">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Empezar ahora
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ============ HERO ============ -->
+        <section class="hero" id="inicio">
+            <div class="wrap">
+                <a href="#planes"><img class="bf-hero-tag" src="blackfridaypng.png" alt="Black Friday — ofertas en instalación"></a>
+                <div class="eyebrow"><span class="eyebrow-dot"></span> La tienda online se alquila, no se construye desde cero</div>
+                <h1>Tu tienda online, lista para <em>vender hoy</em>.</h1>
+                <p class="lead">Le alquilamos a tu negocio una tienda completa: catálogo, carrito y pedidos por WhatsApp — sin límite de productos, sin líneas de código y sin perder ventas entre publicaciones de Instagram.</p>
+                <div class="hero-ctas">
+                    <a href="#planes" class="btn btn-primary">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7M5 10v10h14V10"/></svg> Ver planes de alquiler
+                    </a>
+                    <a href="#producto" class="btn btn-ghost">
+                        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg> Ver una tienda real
+                    </a>
+                </div>
+
+                <div class="stat-row mono">
+                    <div class="stat"><b>&#8734;</b><span>Productos por tienda</span></div>
+                    <div class="stat"><b>0</b><span>Líneas de código para ti</span></div>
+                    <div class="stat"><b>24–48h</b><span>Para publicar tu catálogo</span></div>
+                    <div class="stat"><b>100%</b><span>Pedidos directo a tu WhatsApp</span></div>
+                </div>
+
+                <div class="mock-wrap reveal" id="producto">
+                    <div class="mock">
+                        <div class="mock-bar">
+                            <span></span><span></span><span></span>
+                            <div class="url">tutienda.listocommerce.com</div>
+                        </div>
+                        <div class="mock-ticker">
+                            <div>PRODUCTOS ILIMITADOS &nbsp;·&nbsp; PEDIDOS DIRECTO A WHATSAPP &nbsp;·&nbsp; SIN LÍNEAS DE CÓDIGO PARA TI &nbsp;·&nbsp; PRODUCTOS ILIMITADOS &nbsp;·&nbsp; PEDIDOS DIRECTO A WHATSAPP &nbsp;·&nbsp; SIN LÍNEAS DE CÓDIGO PARA TI</div>
+                        </div>
+                        <div class="mock-body">
+                            <div class="mock-hero">
+                                <div>
+                                    <div class="t1">Catálogo completo, siempre visible</div>
+                                    <div class="t2">Un solo enlace para todo tu inventario</div>
+                                </div>
+                                <div class="cta">Ver catálogo</div>
+                            </div>
+                            <div class="mock-cats">
+                                <span class="on">Todo</span><span>Muebles</span><span>Decoración</span><span>Iluminación</span><span>Textiles</span>
+                            </div>
+                            <div class="mock-grid">
+                                <div class="mock-card">
+                                    <div class="ph" style="--c1:#c8720f;--c2:#96540b;"><span class="tag">Nuevo</span><img src="mueblemodular.jpg" alt=""></div>
+                                    <div class="name">Sofá modular</div>
+                                    <div class="price"><b>RD$3,200</b></div>
+                                </div>
+                                <div class="mock-card">
+                                    <div class="ph" style="--c1:#0d8f68;--c2:#0a6b4e;"><img src="mesadecentro.jpg" alt=""></div>
+                                    <div class="name">Mesa de centro</div>
+                                    <div class="price">RD$2,900</div>
+                                </div>
+                                <div class="mock-card">
+                                    <div class="ph" style="--c1:#5b7bd5;--c2:#2c3f80;"><img src="lamparadepiso.jpg" alt=""></div>
+                                    <div class="name">Lámpara de piso</div>
+                                    <div class="price">RD$1,450</div>
+                                </div>
+                                <div class="mock-card">
+                                    <div class="ph" style="--c1:#b7522f;--c2:#823a20;"><span class="tag">-15%</span><img src="espejodecorativo.jpg" alt=""></div>
+                                    <div class="name">Espejo decorativo</div>
+                                    <div class="price"><b>RD$890</b></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-ctas">
+                    <a href="demo1.html" class="btn btn-primary">
+                        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg> Ver demo 1
+                    </a>
+                    <a href="demo2.html" class="btn btn-ghost">
+                        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg> Ver demo 2
+                    </a>
+                </div><br><br>
+            </div>
+
+        </section>
+
+
+
+        <!-- ============ STRIP: clientes ============ -->
+        <section class="strip">
+            <div class="wrap" style="margin-bottom:16px;">
+                <div class="note" style="margin-top:0;">Negocios que ya alquilan su tienda con nosotros</div>
+            </div>
+            <div class="track">
+                <div class="item faint">----tu negocio aquí-----</div>
+                <div class="item faint">----tu negocio aquí-----</div>
+                <div class="item faint">----tu negocio aquí-----</div>
+                <div class="item faint">----tu negocio aquí-----</div>
+                <div class="item">
+                    <a href="https://kithomerd.com/" target="_blank">
+                        <img class="cliente" src="kithomelogo.png" alt="Kit Home RD">
+                    </a>
+                </div>
+                <div class="item faint">----tu negocio aquí-----</div>
+                <div class="item faint">----tu negocio aquí-----</div>
+                <div class="item faint">----tu negocio aquí-----</div>
+                <div class="item faint">----tu negocio aquí-----</div>
+            </div>
+        </section>
+
+        <!-- ============ CASO DE CLIENTE ============ -->
+
+
+        <!-- ============ PROBLEMA ============ -->
+        <section class="section-pad">
+            <div class="wrap">
+                <div class="ps-grid reveal">
+                    <div>
+                        <div class="eyebrow-label">El problema</div>
+                        <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:16px;">Buscar un producto no debería sentirse como una búsqueda.</h2>
+                        <p style="color:var(--text-dim);font-size:15.5px;margin-bottom:24px;">Instagram no fue pensado para ser una tienda. Los productos se pierden entre publicaciones, historias antiguas y mensajes sin responder — y con ellos, se pierden clientes.</p>
+                        <ul class="ps-list bad">
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>El cliente pregunta el precio por DM y nunca vuelve</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>Los productos viejos quedan enterrados en el feed</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>No hay carrito, ni stock, ni orden por categoría</li>
+                        </ul>
+                    </div>
+                    <div class="ps-visual">
+                        <div class="chat-bubble">¿disponible?</div>
+                        <div class="chat-bubble">¿precio?</div>
+                        <div class="chat-bubble">¿tallas?</div>
+                        <div class="chat-bubble you muted">sin responder</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SOLUCIÓN ============ -->
+        <section class="section-pad" style="background:var(--bg-raised);">
+            <div class="wrap">
+                <div class="ps-grid reveal">
+                    <div class="ps-visual" style="order:2;">
+                        <div style="font-size:12.5px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;">Catálogo en línea</div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <div style="background:#fff;border:1px solid var(--border-soft);border-radius:10px;padding:12px 16px;font-size:13px;font-weight:600;">RD$1,450</div>
+                            <div style="background:#fff;border:1px solid var(--border-soft);border-radius:10px;padding:12px 16px;font-size:13px;font-weight:600;">Stock</div>
+                            <div style="background:#fff;border:1px solid var(--border-soft);border-radius:10px;padding:12px 16px;font-size:13px;font-weight:600;">Color</div>
+                            <div style="background:#fff;border:1px solid var(--border-soft);border-radius:10px;padding:12px 16px;font-size:13px;font-weight:600;">Size</div>
+                        </div>
+                    </div>
+                    <div style="order:1;">
+                        <div class="eyebrow-label">La solución</div>
+                        <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:16px;">Un catálogo real, hecho para vender.</h2>
+                        <p style="color:var(--text-dim);font-size:15.5px;margin-bottom:24px;">Cada producto, con su precio, sus tallas, sus colores y su stock, siempre visible y siempre a un clic de distancia — sin importar cuánto crezca tu inventario.</p>
+                        <ul class="ps-list good">
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Precio y stock visibles en cada producto</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Carrito que se comparte por WhatsApp en un clic</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Un solo enlace para todo tu catálogo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ COMPARACIÓN ============ -->
+        <section class="section-pad">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div class="eyebrow-label">En resumen</div>
+                    <h2>Instagram para mostrar, tu tienda para vender.</h2>
+                </div>
+                <div class="cmp-grid reveal">
+                    <div class="cmp-col">
+                        <h3>Solo con Instagram</h3>
+                        <ul>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>Sin carrito ni checkout</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>El inventario viejo desaparece del feed</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>Cada pregunta de precio es un mensaje manual</li>
+                        </ul>
+                    </div>
+                    <div class="cmp-col">
+                        <h3>Con tu tienda alquilada</h3>
+                        <ul>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Carrito que arma el pedido solo</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Todo tu inventario, siempre visible</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>El cliente llega a WhatsApp listo para pagar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CÓMO FUNCIONA ============ -->
+        <section class="section-pad" id="como-funciona">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div class="eyebrow-label">Cómo funciona el alquiler</div>
+                    <h2>De tu inventario a tu primera venta, en tres pasos.</h2>
+                    <p>Sin contratos complicados ni curva de aprendizaje. Así de simple es empezar a usar tu tienda alquilada.</p>
+                </div>
+                <div class="process-list reveal">
+                    <div class="p-step">
+                        <div class="p-num">01</div>
+                        <div>
+                            <h3>Nos cuentas tu negocio</h3>
+                            <p>Nos envías tu logo, colores, número de WhatsApp y tu inventario inicial — por foto o Excel, como te sea más fácil.</p>
+                        </div>
+                    </div>
+                    <div class="p-step">
+                        <div class="p-num">02</div>
+                        <div>
+                            <h3>Configuramos tu tienda</h3>
+                            <p>Instalamos tu catálogo, lo probamos contigo por videollamada y lo dejamos publicado, sin límite de productos.</p>
+                        </div>
+                    </div>
+                    <div class="p-step">
+                        <div class="p-num">03</div>
+                        <div>
+                            <h3>Recibes pedidos y despachas</h3>
+                            <p>Tus clientes arman su carrito y te escriben por WhatsApp listos para comprar. Tú solo confirmas y envías.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TODO INCLUIDO ============ -->
+        <section class="section-pad" style="background:var(--bg-raised);">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div class="eyebrow-label">Todo incluido</div>
+                    <h2>Todo lo que necesita tu tienda, en un solo lugar.</h2>
+                </div>
+                <div class="feat-grid reveal">
+                    <div class="feat">
+                        <div class="fi"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+                        <div class="flabel">/inventario</div>
+                        <h3>Inventario en tiempo real</h3>
+                        <p>Cada producto con su stock, sus tallas y colores, actualizado al instante — sin límite de cuántos subas.</p>
+                    </div>
+                    <div class="feat">
+                        <div class="fi"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2 3h2l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/></svg></div>
+                        <div class="flabel">/carrito</div>
+                        <h3>Carrito compartible</h3>
+                        <p>Tus clientes arman su pedido y lo comparten por WhatsApp con un solo enlace.</p>
+                    </div>
+                    <div class="feat">
+                        <div class="fi"><svg class="icon" viewBox="0 0 24 24"><path d="M20.8 8.6c0 6-8.8 11-8.8 11s-8.8-5-8.8-11a4.8 4.8 0 0 1 8.8-2.7 4.8 4.8 0 0 1 8.8 2.7z"/></svg></div>
+                        <div class="flabel">/favoritos</div>
+                        <h3>Favoritos y personalización</h3>
+                        <p>La tienda aprende qué le interesa a cada cliente y lo muestra primero.</p>
+                    </div>
+                    <div class="feat">
+                        <div class="fi"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                        <div class="flabel">/panel</div>
+                        <h3>Panel de administración</h3>
+                        <p>Sube productos, imágenes y videos sin tocar una línea de código, sin límite de productos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PLANES ============ -->
+        <section class="section-pad" id="planes">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div class="eyebrow-label">Planes de alquiler</div>
+                    <h2>Elige cómo quieres administrar tu tienda y empieza esta semana.</h2>
+                    <p>Desde un catálogo que tú mismo gestionas, hasta un plan donde nosotros cargamos todo por ti. Sin comisiones ocultas, sin límite de productos.</p>
+                </div>
+
+                <!-- Banda Black Friday -->
+                <div class="bf-band reveal">
+                    <img src="blackfriday2png.png" alt="Black Friday">
+                    <div>
+                        <div class="bf-kicker">Oferta Black Friday · por tiempo limitado</div>
+                        <h3>La instalación de tu tienda, a precio de Black Friday.</h3>
+                        <div class="bf-deals">
+                            <div class="bf-deal">Catálogo<b><s>RD$5,000</s> <span class="new">RD$2,000</span></b></div>
+                            <div class="bf-deal">Tienda Activa<b><s>RD$5,000</s> <span class="new">RD$1,000</span></b></div>
+                            <div class="bf-deal">VIP / Corporativo<b><s>RD$5,000</s> <span class="new">RD$2,000</span></b></div>
+                        </div>
+                        <div class="bf-host">* Aplica al pago único de instalación. El servidor (hosting) y el dominio se compran aparte y se pagan de forma anual.</div>
+                    </div>
+                </div>
+
+                <div class="price-grid reveal">
+                    <div class="price-card">
+                        <div class="pill bf">Black Friday · -60%</div>
+                        <h3>Catálogo</h3>
+                        <div class="desc">Presencia digital para negocios con tiempo para gestionar su tienda.</div>
+                        <div class="amount">RD$2,000<span> /mes</span></div>
+                        <div class="setup">Configuración inicial (pago único): <s>RD$5,000</s> <b class="bf-price">RD$2,000</b> — te ahorras <strong class="ahorro">RD$3,000</strong></div>
+                        <div class="host-line">+ Hosting y dominio aparte, pago anual</div>
+                        <ul>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Instalación, diseño a tu estilo, manual y guía por videollamada</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Monitoreo de estabilidad y seguridad web 24/7</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Acceso total al panel de administración</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Productos ilimitados, gestión a cargo del cliente</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Actualización de banners promocionales</li>
+                        </ul>
+                        <a href="https://wa.me/18493873901?text=Hola%2C%20quiero%20el%20Plan%20Cat%C3%A1logo" class="btn btn-ghost" style="justify-content:center;">Seleccionar plan</a>
+                    </div>
+                    <div class="price-card on">
+                        <div class="pill bf">Mejor oferta Black Friday · -80%</div>
+                        <h3>Tienda Activa</h3>
+                        <div class="desc">La opción inteligente: nosotros cargamos y tú solo despachas.</div>
+                        <div class="amount">RD$3,000<span> /mes</span></div>
+                        <div class="setup">
+                            Configuración inicial (pago único): <s>RD$5,000</s> <b class="bf-price">RD$1,000</b> — te ahorras <strong class="ahorro">RD$4,000</strong>
+                        </div>
+                        <div class="host-line">+ Hosting y dominio aparte, pago anual</div>
+                        <ul>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Monitoreo de estabilidad y seguridad web 24/7</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Carga inicial completa de tu inventario actual</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Hasta 20 productos nuevos al día a cargo nuestro</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Hasta 4 banners promocionales al día</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Envías fotos y precios por WhatsApp, nosotros lo subimos</li>
+                        </ul>
+                        <a href="https://wa.me/18493873901?text=Hola%2C%20quiero%20el%20Plan%20Tienda%20Activa" class="btn btn-primary" style="justify-content:center;">Empezar ahora</a>
+                    </div>
+                    <div class="price-card">
+                        <div class="pill bf">Black Friday · -60%</div>
+                        <h3>VIP / Corporativo</h3>
+                        <div class="desc">Para empresas de alto volumen con diseño gráfico constante.</div>
+                        <div class="amount">RD$6,000<span> /mes</span></div>
+                        <div class="setup">Configuración inicial (pago único): <s>RD$5,000</s> <b class="bf-price">RD$2,000</b> — te ahorras <strong class="ahorro">RD$3,000</strong></div>
+                        <div class="host-line">+ Hosting y dominio aparte, pago anual</div>
+                        <ul>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Todo lo del plan Tienda Activa</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Carga ilimitada de inventario diario</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Eliminación de fondos para fotos de productos</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Soporte técnico prioritario, respuesta &lt; 12 horas</li>
+                        </ul>
+                        <a href="https://wa.me/18493873901?text=Hola%2C%20quiero%20el%20Plan%20VIP%20Corporativo" class="btn btn-ghost" style="justify-content:center;">Seleccionar plan</a>
+                    </div>
+                </div>
+
+                <table class="cmp-table reveal">
+                    <tr>
+                        <th>Características</th>
+                        <th>Catálogo</th>
+                        <th>Tienda Activa</th>
+                        <th>VIP / Corporativo</th>
+                    </tr>
+                    <tr>
+                        <td>Límite de productos</td>
+                        <td>Ilimitado</td>
+                        <td><b>Ilimitado</b></td>
+                        <td>Ilimitado</td>
+                    </tr>
+                    <tr>
+                        <td>Costo de instalación y diseño <b>(Black Friday)</b></td>
+                        <td><s>RD$5,000</s> <span class="bf-cell">RD$2,000</span></td>
+                        <td><s>RD$5,000</s> <span class="bf-cell">RD$1,000</span></td>
+                        <td><s>RD$5,000</s> <span class="bf-cell">RD$2,000</span></td>
+                    </tr>
+                    <tr>
+                        <td>Hosting y dominio</td>
+                        <td>Aparte · pago anual</td>
+                        <td>Aparte · pago anual</td>
+                        <td>Aparte · pago anual</td>
+                    </tr>
+                    <tr>
+                        <td>¿Quién sube los productos?</td>
+                        <td>Tú mismo</td>
+                        <td>Nosotros</td>
+                        <td>Nosotros</td>
+                    </tr>
+                    <tr>
+                        <td>Actualización de banners</td>
+                        <td>No incluido</td>
+                        <td>Hasta 4 al día</td>
+                        <td>Ilimitados</td>
+                    </tr>
+                    <tr>
+                        <td>Productos nuevos por día</td>
+                        <td>Manual por el cliente</td>
+                        <td>Hasta 20 / día</td>
+                        <td>Sin límite diario</td>
+                    </tr>
+                    <tr>
+                        <td>Tiempo de respuesta (SLA)</td>
+                        <td>N/A</td>
+                        <td>24–48 horas</td>
+                        <td>Prioridad &lt; 12 horas</td>
+                    </tr>
+                    <tr>
+                        <td>Horarios Laborables</td>
+                        <td>De lunes a Viernes. 12:00 pm a 6:00 pm</td>
+                        <td>De lunes a Viernes. 12:00 pm a 6:00 pm</td>
+                        <td>De lunes a Viernes. 12:00 pm a 6:00 pm</td>
+                    </tr>
+                </table>
+
+                <div class="price-note reveal">
+                    <b>Nota sobre servidor y dominio:</b> el servidor (hosting) y el dominio <b>no están incluidos en la mensualidad</b> — se compran aparte y se pagan de forma anual. Son necesarios para que tu tienda funcione las 24 horas con total seguridad,
+                    y se abonan directo a la plataforma de infraestructura según sus tarifas vigentes — si adquieres el hosting en modalidad anual, se te otorga el dominio .com gratis durante el primer año.
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section class="section-pad" id="preguntas">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div class="eyebrow-label">Preguntas frecuentes</div>
+                    <h2>Antes de escribirnos, esto seguro te ayuda.</h2>
+                </div>
+                <div class="faq reveal">
+                    <details open>
+                        <summary>¿De verdad no hay límite de productos? <span class="plus"></span></summary>
+                        <p>Correcto. Ningún plan cobra por cantidad de productos: sube 20 o 2,000, tu mensualidad no cambia.</p>
+                    </details>
+                    <details>
+                        <summary>¿Necesito saber de tecnología o diseño? <span class="plus"></span></summary>
+                        <p>No. Nosotros instalamos y configuramos tu tienda. En el plan Catálogo tú subes tus productos desde un panel simple; en Tienda Activa lo hacemos nosotros por ti.</p>
+                    </details>
+                    <details>
+                        <summary>¿Por qué se paga el hosting aparte? <span class="plus"></span></summary>
+                        <p>Tu tienda vive en un servidor propio (no compartido), así que el hosting y el dominio se compran aparte y se pagan de forma anual, directo a la plataforma de infraestructura, según sus tarifas vigentes.</p>
+                    </details>
+                    <details>
+                        <summary>¿Puedo cancelar cuando quiera? <span class="plus"></span></summary>
+                        <p>Sí. El alquiler es mensual y sin contrato forzoso. Si decides no continuar, tu tienda deja de estar activa al finalizar el periodo pagado.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cómo llegan los pedidos? <span class="plus"></span></summary>
+                        <p>El cliente arma su carrito en tu tienda y lo envía directo a tu WhatsApp con un solo enlace, listo para confirmar y despachar.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACTO ============ -->
+        <section class="section-pad" id="contacto">
+            <div class="wrap">
+                <div class="cta-band reveal">
+                    <div>
+                        <div class="eyebrow-label">Contacto</div>
+                        <h2>Hablemos de tu tienda.</h2>
+                        <p>Escríbeme directo y te muestro cómo se vería tu catálogo funcionando.</p>
+                        <div class="hero-ctas">
+                            <a href="https://wa.me/18493873901" class="btn btn-primary">
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> WhatsApp
+                            </a>
+                            <a href="mailto:listocommerce@gmail.com" class="btn btn-ghost">
+                                <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Correo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="founder-card">
+                        <div class="founder-top">
+                            <div class="founder-avatar">JD</div>
+                            <div><b>Jeurys Durán</b><span>Fundador de ListoCommerce</span></div>
+                        </div>
+                        <p>Desarrollé la plataforma que le alquila a tu negocio una tienda online completa, para que ningún cliente se pierda buscando entre publicaciones de Instagram.</p>
+                        <div class="founder-links">
+                            <a href="https://wa.me/18493873901"><svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>+1 (849) 387-3901</a>
+                            <a href="mailto:listocommerce@gmail.com"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>listocommerce@gmail.com</a>
+                            <a href="https://www.linkedin.com/in/jeurys-dur%C3%A1n-0925b5375/"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 13v4"/></svg>Ver perfil de LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <div class="wrap">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <div class="logo">
+                        <img class="logo-mainpage" src="logolistocommercenew_logomainpage-removebg-preview.png" alt="">
+
+                    </div>
+                    <p>Alquilamos tiendas online completas a negocios que quieren vender más allá de Instagram, sin construir nada desde cero.</p>
+                </div>
+                <div class="foot-col">
+                    <h4>Navegación</h4>
+                    <a href="#producto">Producto</a>
+                    <a href="#como-funciona">Cómo funciona</a>
+                    <a href="#planes">Planes</a>
+                    <a href="#preguntas">Preguntas</a>
+                </div>
+                <div class="foot-col">
+                    <h4>Contacto</h4>
+                    <a href="https://wa.me/18493873901">WhatsApp</a>
+                    <a href="mailto:listocommerce@gmail.com">Correo</a>
+                    <a href="https://www.linkedin.com/in/jeurys-dur%C3%A1n-0925b5375/">LinkedIn</a>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>© 2026 Listo Commerce — Todos los derechos reservados.</span>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/18493873901" class="wa-float" aria-label="WhatsApp">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.7 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.8.8 1.9.1.2.1.3 0 .5-.1.2-.1.3-.3.5-.1.2-.3.3-.4.5-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1 .2-.3.4-.2.6-.1.2.1 1.5.7 1.8.8.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+    </a>
+
+    <script>
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('in');
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    </script>
+
+</body>
+
+</html>
