@@ -1460,6 +1460,212 @@
             color: #d62828;
             font-weight: 700;
         }
+        /* ===== AJUSTES PARA CELULARES ===== */
+        
+        .table-hint {
+            display: none;
+        }
+        
+        @media (max-width:720px) {
+            .wrap {
+                padding: 0 20px;
+            }
+            .section-pad {
+                padding: 60px 0;
+            }
+            .sec-head {
+                margin-bottom: 32px;
+            }
+            /* menú */
+            nav {
+                padding: 12px 20px;
+                gap: 12px;
+            }
+            .logo-mainpage {
+                width: 150px;
+            }
+            .nav-cta .btn-ghost {
+                display: none;
+            }
+            .nav-cta .btn-sm {
+                padding: 9px 14px;
+                font-size: 13px;
+            }
+            .bf-bar {
+                font-size: 12.5px;
+                padding: 8px 14px;
+                line-height: 1.45;
+            }
+            /* portada */
+            .hero {
+                padding: 36px 0 40px;
+            }
+            .bf-hero-tag {
+                width: 120px;
+                margin: 0 0 14px;
+            }
+            .eyebrow {
+                font-size: 12px;
+                margin-bottom: 18px;
+            }
+            .hero p.lead {
+                font-size: 16px;
+                margin-top: 16px;
+            }
+            .hero-ctas {
+                margin-top: 26px;
+            }
+            .hero-ctas .btn {
+                flex: 1 1 100%;
+                justify-content: center;
+            }
+            .stat-row {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 22px 16px;
+                margin-top: 36px;
+            }
+            .stat-row .stat b {
+                font-size: 22px;
+            }
+            .stat-row .stat span {
+                font-size: 12.5px;
+                line-height: 1.35;
+                display: block;
+            }
+            .mock-wrap {
+                margin-top: 40px;
+            }
+            .mock-body {
+                padding: 14px;
+            }
+            .mock-hero {
+                padding: 18px;
+            }
+            .mock-hero .t1 {
+                font-size: 17px;
+            }
+            /* problema / solución / comparación */
+            .ps-grid {
+                gap: 28px;
+            }
+            .ps-visual {
+                padding: 20px;
+                min-height: 0;
+            }
+            .chat-bubble {
+                max-width: 85%;
+            }
+            .cmp-col {
+                padding: 24px 20px;
+            }
+            /* cómo funciona */
+            .p-step {
+                grid-template-columns: 40px 1fr;
+                gap: 14px;
+                padding: 24px 0;
+            }
+            .p-step h3 {
+                font-size: 18px;
+            }
+            .p-step p {
+                font-size: 14.5px;
+            }
+            .feat {
+                padding: 24px 20px;
+            }
+            /* planes */
+            .price-card {
+                padding: 30px 22px 24px;
+            }
+            .price-card .desc {
+                min-height: 0;
+            }
+            .price-grid {
+                gap: 28px;
+            }
+            .bf-band {
+                margin-bottom: 36px;
+            }
+            /* tabla: se desliza de lado en vez de salirse de la pantalla */
+            .cmp-table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                font-size: 13px;
+                margin-top: 28px;
+                border: 1px solid var(--border-soft);
+                border-radius: 12px;
+            }
+            .cmp-table tbody {
+                display: table;
+                min-width: 560px;
+                width: 100%;
+            }
+            .cmp-table th,
+            .cmp-table td {
+                padding: 12px 10px;
+            }
+            .cmp-table tr>*:first-child {
+                position: sticky;
+                left: 0;
+                background: var(--bg);
+                min-width: 130px;
+                box-shadow: 1px 0 0 var(--border-soft);
+            }
+            .table-hint {
+                display: block;
+                margin-top: 28px;
+                font-size: 12.5px;
+                font-weight: 600;
+                color: var(--text-faint);
+            }
+            .table-hint+.cmp-table {
+                margin-top: 10px;
+            }
+            .price-note {
+                padding: 18px;
+            }
+            /* preguntas */
+            .faq summary {
+                font-size: 15px;
+            }
+            /* contacto */
+            .cta-band {
+                padding: 32px 20px;
+                gap: 28px;
+                border-radius: 18px;
+            }
+            .cta-band .hero-ctas .btn {
+                flex: 1 1 auto;
+            }
+            .founder-card {
+                padding: 20px;
+            }
+            .founder-links a {
+                word-break: break-word;
+            }
+            /* pie de página */
+            footer {
+                padding: 44px 0 90px;
+            }
+            .foot-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 28px;
+            }
+            .foot-brand {
+                grid-column: 1 / -1;
+            }
+            .foot-brand p {
+                max-width: none;
+            }
+            .wa-float {
+                width: 50px;
+                height: 50px;
+                bottom: 18px;
+                right: 18px;
+            }
+        }
     </style>
 </head>
 
@@ -1828,6 +2034,7 @@
                     </div>
                 </div>
 
+                <div class="table-hint">Desliza la tabla para ver todos los planes →</div>
                 <table class="cmp-table reveal">
                     <tr>
                         <th>Características</th>
